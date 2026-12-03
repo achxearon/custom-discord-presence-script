@@ -18,13 +18,10 @@ IMAGES = {
 
 main = input("Main name: ").strip()
 sub = input("Sub name: ").strip()
-mins = input("Time (minutes, blank = none): ").strip()
 for k, (n, _) in IMAGES.items():
     print(f"  {k}) {n}")
 choice = input("Image (number, blank = 1): ").strip() or "1"
 image = IMAGES.get(choice, IMAGES["1"])[1]
-
-end = time.time() + float(mins) * 60 if mins else None
 
 if os.fork() == 0:
     # Background child: detach from the terminal and run the status
@@ -39,17 +36,12 @@ if os.fork() == 0:
             rpc.update(
                 name=(main.ljust(2) if main else None),
                 state=(sub.ljust(2) if sub else None),
-                end=end,
                 large_image=image,
             )
-            while not end or time.time() < end:
-                time.sleep(min(60, max(1, (end - time.time()) if end else 60)))
-            rpc.clear()
-            os._exit(0)
+            while True:
+                time.sleep(60)
         except Exception:
             time.sleep(10)
 else:
-    # Foreground: wait for the timer, then exit so Konsole closes
-    if end:
-        time.sleep(max(0, end - time.time()))
+    # Foreground: exit so the terminal/Konsole can close
     sys.exit(0)

@@ -2,12 +2,11 @@
   <img src="banner.svg" alt="Custom Discord Presence Script" width="100%">
 </p>
 
-A small Unix/Linux Python script that sets a custom Discord Rich Presence. Enter a main line, a sub line, an optional countdown, and one of the included image choices. The script then continues running in the background after the terminal closes.
+A small Unix/Linux Python script that sets a custom Discord Rich Presence. Enter a main line, a sub line, and one of the included image choices. The script then continues running in the background after the terminal closes.
 
 ## Features
 
 - Custom main and sub text
-- Optional countdown timer
 - Eight built-in Rich Presence image choices
 - Detaches from the terminal and runs in the background
 - Reconnects automatically if Discord restarts
@@ -41,7 +40,6 @@ You will be prompted for:
 | --- | --- |
 | Main name | First line of the status |
 | Sub name | Second line of the status |
-| Time (minutes) | Countdown length, leave blank for none |
 | Image (number) | Image to display, leave blank for `sideeye` |
 
 Available images:
@@ -65,5 +63,4 @@ The image asset names must be uploaded to the Discord application under **Rich P
 
 ## Notes
 
-- With no countdown, the presence keeps running until Discord or the process is stopped.
-- When a countdown is set, it clears the presence when the timer expires.
+- The presence keeps running until Discord or the process is stopped.
