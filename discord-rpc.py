@@ -1,13 +1,28 @@
 import os
 import sys
 import time
-from pypresence import Presence, ActivityType
+from pypresence import Presence
 
 CLIENT_ID = "1575913000840331468"
+
+IMAGES = {
+    "1": ("😒 Side eye", "sideeye"),
+    "2": ("😁 Happy", "happy"),
+    "3": ("😳 Disbelief", "disbelief"),
+    "4": ("😑 Im so done", "imsodone"),
+    "5": ("😡 Anger", "anger"),
+    "6": ("👍 Approve", "approve"),
+    "7": ("😈 Evil", "evil"),
+    "8": ("💨 Oops", "oops"),
+}
 
 main = input("Main name: ").strip()
 sub = input("Sub name: ").strip()
 mins = input("Time (minutes, blank = none): ").strip()
+for k, (n, _) in IMAGES.items():
+    print(f"  {k}) {n}")
+choice = input("Image (number, blank = 1): ").strip() or "1"
+image = IMAGES.get(choice, IMAGES["1"])[1]
 
 end = time.time() + float(mins) * 60 if mins else None
 
@@ -22,15 +37,15 @@ if os.fork() == 0:
             rpc = Presence(CLIENT_ID)
             rpc.connect()
             rpc.update(
-                activity_type=ActivityType.COMPETING,
-                details=main or None,
-                state=sub or None,
+                name=(main.ljust(2) if main else None),
+                state=(sub.ljust(2) if sub else None),
                 end=end,
-                large_image="https://i.pinimg.com/736x/7e/dc/36/7edc365a8efc9f63c0444cfb7c5654ce.jpg",
-                buttons=[{"label": "check this out :3", "url": "https://achxearon.github.io/portfolio-achxearon/"}],
+                large_image=image,
             )
-            while True:
-                time.sleep(60)
+            while not end or time.time() < end:
+                time.sleep(min(60, max(1, (end - time.time()) if end else 60)))
+            rpc.clear()
+            os._exit(0)
         except Exception:
             time.sleep(10)
 else:
